@@ -67,4 +67,4 @@ Node 22 is required (Supabase packages declare `>=22`). Database changes go thro
 
 ## 6. Links
 
-[PR #1](https://github.com/Nithish-kumar-git/chitfund-analytics/pull/1) · [`77936cc`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/77936ccd85f19e19193fbd06a43ec61b9f1f3a8b) integrity repair · [`b90736b`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/b90736bc603c7757b2e85743f2b16819f3a763a8) production · [MASTER_PROJECT_STATUS](https://github.com/Nithish-kumar-git/Nithish-kumar-git/blob/main/docs/MASTER_PROJECT_STATUS.md)
+[PR #1](https://github.com/Nithish-kumar-git/chitfund-analytics/pull/1) · [`77936cc`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/77936ccd85f19e19193fbd06a43ec61b9f1f3a8b) integrity repair · [`b90736b`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/b90736bc603c7757b2e85743f2b16819f3a763a8) production · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md`
