@@ -1,6 +1,6 @@
 # Chit Fund Analytics — project handoff
 
-**Last updated: 21 December 2026.** Start here. The detailed financial-integrity record remains in [CHIT_FUND_ANALYTICS_HANDOFF.md](CHIT_FUND_ANALYTICS_HANDOFF.md); architecture in [ARCHITECTURE.md](ARCHITECTURE.md); calculation rules in [financial-model-spec.md](financial-model-spec.md).
+**Last updated: 22 December 2026.** Start here. The detailed financial-integrity record remains in [CHIT_FUND_ANALYTICS_HANDOFF.md](CHIT_FUND_ANALYTICS_HANDOFF.md); architecture in [ARCHITECTURE.md](ARCHITECTURE.md); calculation rules in [financial-model-spec.md](financial-model-spec.md).
 
 Labels: **[V]** verified on the date shown, **[H]** recorded earlier, **[?]** unknown. No secrets in this file.
 
@@ -23,11 +23,11 @@ Authenticated personal chit-fund tracker: auction rounds, source-message ingesti
 
 | Item | State |
 |---|---|
-| `main` / production | [`b90736b`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/b90736bc603c7757b2e85743f2b16819f3a763a8) (13 Nov) on Vercel production, Next.js 16.3.6 [V 20 Dec] |
+| `main` / production | [`6def9f6`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/6def9f6a5d9293ac4971a09160afbf615d4a294c) (22 Dec, merge of PR #1), Next.js 16.5.2. A push to `main` deploys to production. |
 | Database | Supabase `ACTIVE_HEALTHY` [V 21 Dec]; financial-integrity migration `20261113003504` applied 13 Nov with identical row counts/fingerprints [H] |
-| Open PR | [PR #1](https://github.com/Nithish-kumar-git/chitfund-analytics/pull/1) from `audit-fixes/2026-12-16` |
+| XLSX export | Opened on preview and production after the upgrade and matched the dashboard [V 22 Dec] |
 
-### PR #1 contents (as of 21 Dec 2026)
+### Released in PR #1 (22 Dec 2026)
 
 1. `22c3ed1` Next.js 16.3.6 → 16.5.2 (fixes the critical cache-poisoning / draft-mode advisories) + non-breaking audit fixes.
 2. `2dda4c4` Removes the one-off `/api/import-phase7h` WhatsApp import route.
@@ -36,17 +36,14 @@ Authenticated personal chit-fund tracker: auction rounds, source-message ingesti
 
 Verification on the PR branch (21 Dec, local): `npm audit` **0 vulnerabilities**; tests **502 passed / 17 skipped** (28 files); `tsc --noEmit` clean; `next build` OK; Vercel preview READY. `npm run lint` reports a pre-existing backlog (153 errors / 48 warnings) unrelated to these changes.
 
-**Production still runs the vulnerable Next.js 16.3.6 until PR #1 is merged** (merging deploys to production, so it needs the owner).
+Follow-up on 22 Dec: patched `parse5` (test-only) and removed the unused `playwright` dependency.
 
 ## 3. Outstanding work
 
 | Priority | Task |
 |---|---|
-| 1 | Owner: log in on the PR #1 Vercel preview, test an XLSX export, then merge PR #1. |
-| 2 | Full Supabase Auth/RLS integration check against a disposable database (handoff §"Remaining blockers"). |
-| 3 | Lint backlog (153 errors), mostly `any`/unused vars. |
-| 4 | `playwright` is a runtime dependency; move to devDependencies if no server code uses it. |
-| 5 | Enable Dependabot alerts (repo setting). |
+| 1 | Full Supabase Auth/RLS integration check against a disposable database (handoff §"Remaining blockers"). |
+| 2 | Lint backlog (153 errors), mostly `any`/unused vars. |
 
 ## 4. Development
 
@@ -62,9 +59,9 @@ Node 22 is required (Supabase packages declare `>=22`). Database changes go thro
 ## 5. Security notes
 
 - RLS is enabled on all owner-scoped tables; composite FKs enforce profile/chit ownership.
-- Remaining advisories after PR #1: none (`npm audit`, 21 Dec).
+- Known advisories: none (`npm audit`, 22 Dec).
 - The `xlsx` dependency is fetched from `cdn.sheetjs.com` (pinned by integrity hash in `package-lock.json`).
 
 ## 6. Links
 
-[PR #1](https://github.com/Nithish-kumar-git/chitfund-analytics/pull/1) · [`77936cc`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/77936ccd85f19e19193fbd06a43ec61b9f1f3a8b) integrity repair · [`b90736b`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/b90736bc603c7757b2e85743f2b16819f3a763a8) production · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md`
+[PR #1](https://github.com/Nithish-kumar-git/chitfund-analytics/pull/1) · [`77936cc`](https://github.com/Nithish-kumar-git/chitfund-analytics/commit/77936ccd85f19e19193fbd06a43ec61b9f1f3a8b) integrity repair · ecosystem overview: the owner's private `MASTER_PROJECT_STATUS.md`
