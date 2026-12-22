@@ -9,7 +9,10 @@ An authenticated personal chit-fund tracker for recording auction rounds, preser
 
 - Live app: <https://chitfund-analytics.vercel.app/> (redirects unauthenticated visitors to `/login`)
 - Source: <https://github.com/Nithish-kumar-git/chitfund-analytics>
-- Maintenance handoff: [docs/CHIT_FUND_ANALYTICS_HANDOFF.md](docs/CHIT_FUND_ANALYTICS_HANDOFF.md)
+- Project handoff (start here): [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)
+- Financial-integrity record: [docs/CHIT_FUND_ANALYTICS_HANDOFF.md](docs/CHIT_FUND_ANALYTICS_HANDOFF.md)
+
+> **Status, 21 Dec 2026:** production runs `b90736b` (Next.js 16.3.6, which has critical advisories). [PR #1](https://github.com/Nithish-kumar-git/chitfund-analytics/pull/1) upgrades Next.js to 16.5.2, vitest to 4.1.12 and SheetJS to 0.20.3 (`npm audit`: 0 vulnerabilities, 502 tests passing) and is waiting for the owner's preview check and merge.
 
 Screenshots use fictional illustrative data.
 
