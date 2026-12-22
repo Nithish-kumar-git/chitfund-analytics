@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Chit Fund Analytics",
-  description: "Private family chit fund tracking and analytics — Phase 1",
+  description: "Private family chit fund tracking and analytics",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
