@@ -1,18 +1,14 @@
+![Chit Fund Analytics: every auction round checked against the formula](docs/assets/header.jpg)
+
 # Chit Fund Analytics
 
-An authenticated personal chit-fund tracker for recording auction rounds, preserving source messages, separating expected calculations from actual cash flows, reviewing discrepancies, and exporting statements. The current implementation is a portfolio project with a live authenticated deployment; it is **not production-ready financial software**.
+A personal tracker for chit funds (group savings schemes with monthly auctions). It turns auction messages into reviewed records, keeps what a round should cost separate from what was actually paid, and exports statements. It is a portfolio project, **not production-ready financial software**.
 
-[![Live app](https://img.shields.io/badge/Live_app-Authenticated-111827?logo=vercel)](https://chitfund-analytics.vercel.app/)
-[![CI](https://github.com/Nithish-kumar-git/chitfund-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Nithish-kumar-git/chitfund-analytics/actions/workflows/ci.yml)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)](https://nextjs.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase)](https://supabase.com/)
+[Live app](https://chitfund-analytics.vercel.app/) (sign-in required) · [Case study](https://nithish-portfolio-seven.vercel.app/work/chit/) · [Project handoff](docs/PROJECT_HANDOFF.md) · [Changelog](CHANGELOG.md)
 
-- Live app: <https://chitfund-analytics.vercel.app/> (redirects unauthenticated visitors to `/login`)
-- Source: <https://github.com/Nithish-kumar-git/chitfund-analytics>
-- Project handoff (start here): [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)
-- Financial-integrity record: [docs/CHIT_FUND_ANALYTICS_HANDOFF.md](docs/CHIT_FUND_ANALYTICS_HANDOFF.md)
+[![CI](https://github.com/Nithish-kumar-git/chitfund-analytics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Nithish-kumar-git/chitfund-analytics/actions/workflows/ci.yml)
 
-> **Status, 22 Dec 2026:** live on Vercel with Next.js 16.5.2, and `npm audit` reports 0 vulnerabilities. Deployments, tests and next steps: [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md).
+> **Status, 22 Dec 2026:** live on Vercel with Next.js 16.5.2, and `npm audit` reports 0 vulnerabilities.
 
 Screenshots use fictional illustrative data.
 
@@ -50,7 +46,7 @@ See [docs/financial-model-spec.md](docs/financial-model-spec.md), [docs/roi-engi
 
 The bounded repair at commit `77936ccd85f19e19193fbd06a43ec61b9f1f3a8b` was verified on an isolated PostgreSQL 18.1 cluster. All seven migrations applied in order, the committed SQL regression passed, controlled ingestion failure left no partial source/event/ledger rows, concurrent correction allowed exactly one commit, and both verification/mutation race orderings ended safely. Exact round bounds and nine composite ownership constraints were also exercised.
 
-The disposable test used a minimal Supabase authentication shim. It did not exercise GoTrue, the Supabase Data API, or complete client-side RLS integration, and it does not establish that the repaired commit is deployed. Treat the application as review-assisted financial software rather than an authoritative accounting ledger.
+The disposable test used a minimal Supabase authentication shim. It did not exercise GoTrue, the Supabase Data API, or complete client-side RLS integration, so it is not proof of the hosted system. Treat the application as review-assisted financial software rather than an authoritative accounting ledger.
 
 ## Architecture
 
@@ -97,12 +93,10 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions runs install, tests, type-checking and build for pushes and pull requests to `main`. The repair checkpoint passed 498 tests with 17 placeholder integration tests intentionally skipped; focused database behavior was verified separately in disposable PostgreSQL.
+GitHub Actions runs install, tests, type-checking and build for pushes and pull requests to `main`. The latest recorded run (21 December 2026) passed 502 tests, with 17 placeholder integration tests skipped. `npm run lint` still reports a known backlog.
 
-## Deployment status
+## Deployment and limits
 
-The last recorded deployment evidence identifies commit `d65a9cd9f02005f66951f42a9f8437cd8ebb65ff` as `READY`. This documentation closeout did not deploy or establish that the verified repair commit is live.
+`main` deploys to Vercel. The financial-integrity repair above is live, and its database migration was applied on 13 November 2026.
 
-## Project status
-
-The bounded financial-integrity repair can be frozen at commit `77936ccd85f19e19193fbd06a43ec61b9f1f3a8b`. This is not a production-readiness certification: deployment status and full Supabase Auth/Data API/RLS integration remain separate verification questions, and the repository retains documented lint and dependency-audit findings.
+Sign-in, the Supabase Data API and row-level security have not been tested together end to end. See the [project handoff](docs/PROJECT_HANDOFF.md) for open work and the [financial-integrity record](docs/CHIT_FUND_ANALYTICS_HANDOFF.md) for the evidence.
